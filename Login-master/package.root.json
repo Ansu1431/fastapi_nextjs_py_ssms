@@ -1,0 +1,55 @@
+{
+  "name": "login-system-modular-monolith",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular Monolith Authentication System with Next.js and FastAPI",
+  "workspaces": [
+    "frontend",
+    "modules/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "cd backend && call activate.bat && python -m uvicorn main:app --reload --port 8000",
+    "setup:venv": "cd backend && setup_venv.bat",
+    "dev:concurrent": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "build": "npm run build --workspace=frontend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "start": "npm run start --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "lint:fix": "npm run lint:fix --workspace=frontend",
+    "type-check": "npm run type-check --workspace=frontend && tsc --noEmit --project modules/",
+    "type-check:modules": "tsc --noEmit --project modules/",
+    "clean": "npm run clean --workspace=frontend && rm -rf modules/*/dist",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "install:all": "npm install && npm install --workspace=frontend",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "module:build": "tsc --project modules/",
+    "module:watch": "tsc --project modules/ --watch"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^11.0.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^20.16.10",
+    "concurrently": "^8.2.2",
+    "prettier": "^3.0.0",
+    "typescript": "^5.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "modular-monolith",
+    "authentication",
+    "nextjs",
+    "fastapi",
+    "typescript",
+    "python"
+  ]
+}
